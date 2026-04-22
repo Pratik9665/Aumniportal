@@ -1,23 +1,22 @@
-import React from 'react'
-import { Link } from "react-router-dom"
+import { Link } from 'react-router-dom'
 
 const Card = ({ url, location, path, photoCount = 0 }) => {
   return (
-    <Link to={path} className="block"> 
-      <div className='shadow-lg w-80 rounded-lg overflow-hidden cursor-pointer hover:scale-105 transition duration-300 bg-white'>
-       
+    <Link to={path} className="block h-full">
+      <div className="h-full overflow-hidden rounded-[1.8rem] border border-[rgba(122,74,38,0.12)] bg-white shadow-[0_16px_32px_rgba(73,51,33,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_rgba(73,51,33,0.12)]">
         <img 
           src={url} 
           alt={`Photos of ${location}`} 
-          className='w-full h-54 object-cover'
+          className="h-64 w-full object-cover"
         />
 
-        <div className='mt-6 px-4 pb-6 text-center'>
-          <h1 className='font-bold text-xl'>{location}</h1>
-          <span className='block text-gray-400 text-sm'>{location}</span>
-          <span className='block text-gray-400 mt-3'>Total Photos - {photoCount}</span>
+        <div className="px-6 py-6 text-center">
+          <h3 className="text-2xl font-semibold text-[var(--color-brand)]">{location}</h3>
+          <p className="mt-2 text-sm uppercase tracking-[0.14em] text-[var(--color-brand-soft)]">
+            Alumni Meet
+          </p>
+          <p className="mt-4 text-sm text-[rgba(44,38,33,0.65)]">Total Photos - {photoCount}</p>
         </div>
-
       </div>
     </Link>
   )

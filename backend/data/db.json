@@ -1,0 +1,133 @@
+{
+  "overview": {
+    "stats": [
+      {
+        "label": "Registered Alumni",
+        "value": "12,500+"
+      },
+      {
+        "label": "Hiring Partners",
+        "value": "320+"
+      },
+      {
+        "label": "Mentorship Sessions",
+        "value": "850+"
+      },
+      {
+        "label": "City Chapters",
+        "value": "18"
+      }
+    ],
+    "chapterCities": [
+      "Chhatrapati Sambhajinagar",
+      "Pune",
+      "Mumbai",
+      "Bengaluru",
+      "Hyderabad",
+      "Delhi"
+    ]
+  },
+  "users": [
+    {
+      "id": "6c9bfbba-c61f-4fb4-b1af-c13e6470ce71",
+      "firstName": "Demo",
+      "lastName": "Alumni",
+      "email": "alumni@jnec.ac.in",
+      "department": "Computer Science and Engineering",
+      "graduationYear": "2018",
+      "currentCompany": "Infosys",
+      "passwordHash": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+      "createdAt": "2026-04-21T00:00:00.000Z"
+    }
+  ],
+  "alumni": [
+    {
+      "id": "1",
+      "firstName": "Sneha",
+      "lastName": "Kulkarni",
+      "email": "sneha.kulkarni@alumni.jnec.ac.in",
+      "department": "Computer Science and Engineering",
+      "graduationYear": "2016",
+      "currentCompany": "Microsoft",
+      "currentRole": "Senior Product Engineer",
+      "location": "Bengaluru",
+      "expertise": "Product Engineering"
+    },
+    {
+      "id": "2",
+      "firstName": "Rohan",
+      "lastName": "Deshmukh",
+      "email": "rohan.deshmukh@alumni.jnec.ac.in",
+      "department": "Information Technology",
+      "graduationYear": "2014",
+      "currentCompany": "Amazon",
+      "currentRole": "Cloud Solutions Architect",
+      "location": "Hyderabad",
+      "expertise": "Cloud & DevOps"
+    },
+    {
+      "id": "3",
+      "firstName": "Pratiksha",
+      "lastName": "Patil",
+      "email": "pratiksha.patil@alumni.jnec.ac.in",
+      "department": "Electronics & Computer Engineering",
+      "graduationYear": "2012",
+      "currentCompany": "Siemens",
+      "currentRole": "Automation Lead",
+      "location": "Pune",
+      "expertise": "Embedded Systems"
+    },
+    {
+      "id": "4",
+      "firstName": "Aman",
+      "lastName": "Shaikh",
+      "email": "aman.shaikh@alumni.jnec.ac.in",
+      "department": "Mechanical/Production Engineering",
+      "graduationYear": "2011",
+      "currentCompany": "Tata Motors",
+      "currentRole": "Plant Operations Manager",
+      "location": "Pune",
+      "expertise": "Manufacturing"
+    },
+    {
+      "id": "5",
+      "firstName": "Neha",
+      "lastName": "Jain",
+      "email": "neha.jain@alumni.jnec.ac.in",
+      "department": "Civil Engineering",
+      "graduationYear": "2017",
+      "currentCompany": "L&T Construction",
+      "currentRole": "Project Planning Engineer",
+      "location": "Mumbai",
+      "expertise": "Infrastructure"
+    }
+  ],
+  "stories": [
+    {
+      "id": "s1",
+      "title": "Building a mentorship chain for final-year students",
+      "speaker": "Sneha Kulkarni",
+      "batch": "CSE 2016",
+      "theme": "Mentorship",
+      "summary": "Sneha now mentors students preparing for product and software roles, helping them translate projects into stronger interview stories."
+    },
+    {
+      "id": "s2",
+      "title": "How city chapters can create real career momentum",
+      "speaker": "Rohan Deshmukh",
+      "batch": "IT 2014",
+      "theme": "Community",
+      "summary": "Rohan shares how local alumni meets in Hyderabad and Bengaluru can open doors for internships, internships-to-PPO journeys, and referrals."
+    },
+    {
+      "id": "s3",
+      "title": "Giving back through industry sessions and scholarships",
+      "speaker": "Pratiksha Patil",
+      "batch": "E&CE 2012",
+      "theme": "Giving Back",
+      "summary": "Pratiksha works with faculty and alumni groups to structure practical technical talks and support students through sponsored initiatives."
+    }
+  ],
+  "contactMessages": [],
+  "subscribers": []
+}

@@ -1,94 +1,90 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { api } from '../lib/api'
 
 const Footer = () => {
+  const [email, setEmail] = useState('')
+  const [message, setMessage] = useState('')
+  const [loading, setLoading] = useState(false)
+
+  const handleSubscribe = async (event) => {
+    event.preventDefault()
+    setLoading(true)
+    setMessage('')
+
+    try {
+      const result = await api.subscribe({ email })
+      setMessage(result.message)
+      setEmail('')
+    } catch (error) {
+      setMessage(error.message)
+    } finally {
+      setLoading(false)
+    }
+  }
+
   return (
-    <footer className="bg-[#703c19] text-white pt-16 pb-8 font-sans mt-6">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-sm">
-          
-          {/* Left Column - Contact Info */}
-          <div className="flex flex-col space-y-6">
-            {/* Logo */}
-            <div className="mb-2">
-              <img 
-                src="https://alumni.jnec.org/assets/images/mgm-u-logo.png" 
-                alt="MGM University Logo" 
-                className="w-48 h-auto object-contain"
-              />
-            </div>
-            
-            <div className="flex flex-col space-y-2 leading-relaxed text-[15px]">
-              <p>
-                MGM Campus, CIDCO, N-6, Aurangabad - 431003<br />
-                Maharashtra (INDIA)
-              </p>
-              <p>Tel: 0240-6481000</p>
-              <p>
-                Email: <Link to="mailto:principal@jnec.ac.in" className="hover:text-[#ea580c] transition-colors">principal@jnec.ac.in</Link>
-              </p>
-            </div>
-          </div>
-
-          {/* Middle Column - Useful Links */}
-          <div className="md:px-4">
-            <h3 className="text-xl text-white font-bold mb-6 flex flex-col items-start font-serif">
-              Useful Links
-              <span className="w-10 h-0.5 bg-[#ea580c] mt-2"></span>
-            </h3>
-            
-            <div className="grid grid-cols-2 gap-y-5 gap-x-4 text-[14px]">
-              <Link to="/" className="hover:text-[#ea580c] transition-colors">Home</Link>
-              <Link to="/admission" className="hover:text-[#ea580c] transition-colors">Admission</Link>
-              
-              <Link to="/ug-programs" className="hover:text-[#ea580c] transition-colors">UG Programs</Link>
-              <Link to="/pg-programs" className="hover:text-[#ea580c] transition-colors">PG Programs</Link>
-              
-              <Link to="/placements" className="hover:text-[#ea580c] transition-colors">Placements</Link>
-              <Link to="/gallery" className="hover:text-[#ea580c] transition-colors">Gallery</Link>
-              
-              <Link to="/blogs" className="hover:text-[#ea580c] transition-colors">Blogs</Link>
-              <Link to="/news-letters" className="hover:text-[#ea580c] transition-colors">News Letters</Link>
-              
-              <Link to="/jnec-brochure" className="hover:text-[#ea580c] transition-colors col-span-2">JNEC Brochure</Link>
-            </div>
-          </div>
-
-          {/* Right Column - Subscribe */}
-          <div>
-            <h3 className="text-xl text-white font-bold mb-6 flex flex-col items-start font-serif">
-              Subscribe
-              <span className="w-10 h-0.5 bg-[#ea580c] mt-2"></span>
-            </h3>
-            
-            <p className="mb-6 text-[14px] leading-relaxed">
-              Don't miss to subscribe to our new feeds, kindly fill the form below.
-            </p>
-            
-            <form className="flex w-full">
-              <input 
-                type="email" 
-                placeholder="Email Address" 
-                className="flex-grow px-4 py-3 bg-[#f5f5f5] text-gray-800 text-[14px] focus:outline-none w-[60%]"
-                required
-              />
-              <button 
-                type="submit" 
-                className="bg-[#754327] border border-white px-6 py-3 font-semibold text-[14px] hover:bg-white/10 transition-colors w-[40%] flex-shrink-0"
-              >
-                Subscribe
-              </button>
-            </form>
+    <footer className="mt-20 bg-[var(--color-brand)] text-white">
+      <div className="section-shell grid gap-12 py-16 lg:grid-cols-[1.1fr_1fr_1fr]">
+        <div className="space-y-6">
+          <img
+            src="https://alumni.jnec.org/assets/images/LogoMGM.svg"
+            alt="MGM University"
+            className="h-28 w-auto opacity-75"
+          />
+          <div className="space-y-2 text-base leading-8 text-white/90">
+            <p>MGM Campus, CIDCO, N-6, Chhatrapati Sambhajinagar - 431003</p>
+            <p>Maharashtra, India</p>
+            <p>Tel: 0240-6481000</p>
+            <p>Email: principal@jnec.ac.in</p>
           </div>
         </div>
 
-        {/* Bottom Copyright */}
-        <div className="mt-20 text-center text-[14px]">
-          <p>© Designed & Developed by CSE Department</p>
+        <div>
+          <h3 className="text-3xl font-semibold">Useful Links</h3>
+          <div className="mt-3 h-1 w-18 rounded-full bg-[var(--color-accent)]" />
+          <div className="mt-8 grid grid-cols-2 gap-4 text-lg text-white/90">
+            <Link to="/">Home</Link>
+            <Link to="/search">Alumni Search</Link>
+            <Link to="/gallery">Gallery</Link>
+            <Link to="/connect">Connect Series</Link>
+            <Link to="/contact">Contact</Link>
+            <Link to="/login">Login</Link>
+          </div>
+        </div>
+
+        <div>
+          <h3 className="text-3xl font-semibold">Subscribe</h3>
+          <div className="mt-3 h-1 w-18 rounded-full bg-[var(--color-accent)]" />
+          <p className="mt-8 text-lg leading-8 text-white/90">
+            Don&apos;t miss new alumni updates, chapter meet announcements, and mentorship opportunities.
+          </p>
+          <form onSubmit={handleSubscribe} className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <input
+              type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              required
+              placeholder="Email Address"
+              className="min-w-0 flex-1 rounded-none border border-white/30 bg-[rgba(255,255,255,0.92)] px-5 py-4 text-[var(--color-ink)] outline-none"
+            />
+            <button
+              type="submit"
+              disabled={loading}
+              className="border border-white/40 bg-[var(--color-brand-deep)] px-7 py-4 font-semibold transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-70"
+            >
+              {loading ? 'Saving...' : 'Subscribe'}
+            </button>
+          </form>
+          {message ? <p className="mt-3 text-sm text-white/80">{message}</p> : null}
         </div>
       </div>
-    </footer>
-  );
-};
 
-export default Footer;
+      <div className="border-t border-white/10 py-5 text-center text-sm text-white/75">
+        © Designed & developed for the college alumni community
+      </div>
+    </footer>
+  )
+}
+
+export default Footer
