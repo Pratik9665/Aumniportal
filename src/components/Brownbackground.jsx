@@ -46,13 +46,13 @@ const Brownbackground = () => {
         </div>
 
       </div>
-      <div className="w-[72
-      %]">
-<img
+      <div className="mt-8 w-full max-w-5xl px-4 md:px-6">
+        <img
         src="https://alumni.jnec.org/assets/images/group-bottom.webp"
         alt="Students"
-        className="relative z-10 w-full mt-8.5"
-      />      </div>
+        className="relative z-10 h-auto w-full object-contain object-top"
+      />
+      </div>
     </div>
   );
 };
